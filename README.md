@@ -69,6 +69,18 @@ Quality control in industrial manufacturing is currently performed **manually by
 
 ## 📦 Datasets & Supported Materials
 
+> [!NOTE]
+> **Copyright & Storage Notice**: Raw and processed dataset files are excluded from this Git repository due to dataset copyright licensing and GitHub file size constraints (~15,600 images).
+> You can download or regenerate the required datasets locally using the automated download scripts in `scripts/`:
+
+```bash
+# Download & prepare benchmark datasets locally:
+python scripts/download_neu_det.py        # NEU-DET Steel Benchmark
+python scripts/download_wood_10class.py   # Kodytek Wood Surface Benchmark
+python scripts/download_gc10det.py       # GC10-DET Metallic Benchmark
+python scripts/download_severstal.py     # Severstal Defect Dataset
+```
+
 | Material | Source | Images | Classes |
 |----------|--------|--------|---------|
 | 🔩 **Steel** | NEU-DET + Severstal + GC10-DET | ~5,200 | 15 |
