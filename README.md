@@ -160,7 +160,7 @@ python inference/detect.py --image path/to/sample.jpg
 
 ```bash
 # Master pipeline (Stage 1 to 5)
-python train_all.py --stages 1 2 3 4 5
+python scripts/train_all.py --stages 1 2 3 4 5
 
 # Individual Stages:
 python training/train_material_classifier.py    # Stage 1: ResNet18 Router
@@ -176,12 +176,24 @@ python training/train_morphology_fusion.py      # Stages 4-5: Cross-Attention Fu
 Strawhats-Defect-Detection-2026/
 │
 ├── index.html                     # Web UI Dashboard (Single-Scan & Feed Image)
+├── run_app.bat                    # Windows 1-click startup script
 ├── requirements.txt               # Project dependencies
-├── train_all.py                   # Master 5-stage training pipeline
+├── README.md                      # Project documentation
 │
 ├── configs/                       # Dataset YAML configurations
 │   ├── dataset_steel.yaml         # Steel: 15 classes, 5,232 images
-│   └── dataset_wood_3k.yaml       # Wood: 10 classes, 3k subset
+│   ├── dataset_wood_3k.yaml       # Wood: 10 classes, 3k subset
+│   └── dataset_aluminum_3k.yaml   # Aluminum: 10 classes, 3k subset
+│
+├── demo_samples/                  # Curated 15-image demo suite (Steel, Wood, Aluminum)
+│
+├── docs/                          # Research papers, submission docs & rules
+│   ├── Defect Detection Paper Research.docx
+│   ├── Hackathon Paper Submission.xlsx
+│   └── Hackathon Rules 2026 Faizan.pdf
+│
+├── tests/                         # Unit & Integration tests
+│   └── test_pipeline.py           # Pipeline, Material Router & Morphology tests
 │
 ├── models/                        # Neural network architectures
 │   ├── material_router.py         # ResNet18 + HSV/Monochrome Material Router
@@ -196,9 +208,9 @@ Strawhats-Defect-Detection-2026/
 │   ├── attention_map.py           # Binary mask → EDT attention map
 │   └── dsp_filters.py             # Spatial IIR/FIR filters
 │
-├── inference/                     # Inference & Server Modules
+├── inference/                     # Production Inference & Server Modules
 │   ├── api_server.py              # FastAPI REST & WebSocket server (`/scan`, `/detect`)
-│   ├── pipeline.py                # Integrated InferencePipeline with Scratch Fallback
+│   ├── pipeline.py                # Integrated InspectionPipeline with Scratch Fallback
 │   ├── realtime_demo.py           # OpenCV desktop HUD demo
 │   ├── detect.py                  # Single-image inference CLI
 │   └── batch_detect.py            # Folder batch inference

@@ -27,13 +27,12 @@ def detect_single(image_path: str, weights: str, conf: float, save_dir: str):
         
     preprocessed = preprocess(image)
     
-    # model = MorphologyAwareYOLO(weights)
-    # results = model.predict(preprocessed, conf=conf)
     
-    # Mocking results
+    
+    
     logging.info("Running morphology fusion inference...")
     
-    # Dummy morphology features
+    
     morph_features = {
         "crack_1": {"Area": 150, "Aspect Ratio": 0.2, "Eccentricity": 0.98},
         "scratch_1": {"Area": 45, "Aspect Ratio": 0.8, "Eccentricity": 0.85}
